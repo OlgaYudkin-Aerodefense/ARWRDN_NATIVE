@@ -1,5 +1,5 @@
 {
-  "name": "Airwarden_Essentials",
+  "name": "airwarden-essentials",
   "version": "1.0.0",
   "main": "expo-router/entry",
   "scripts": {
@@ -9,6 +9,7 @@
     "web": "expo start --web"
   },
   "dependencies": {
+    "babel-preset-expo": "~54.0.10",
     "expo": "~54.0.33",
     "expo-constants": "~18.0.13",
     "expo-linking": "~8.0.11",
