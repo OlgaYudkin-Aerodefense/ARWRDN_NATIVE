@@ -1,16 +1,16 @@
 import { StyleSheet, View } from 'react-native'
 import React from 'react'
-import { SafeAreaProvider } from 'react-native-safe-area-context'
 import BottomNavBar from '../src/components/ui/BottomNavBar'
+import AirWardenMap from '../src/components/map/AirWardenMap'
+import Header from '../src/components/ui/Header'
 
 const Home = () => {
   return (
-    <SafeAreaProvider>
-      <View style={styles.container}>
-        <View style={styles.content} />
-        <BottomNavBar activeTab="live" />
-      </View>
-    </SafeAreaProvider>
+    <View style={styles.container}>
+      <Header />
+      <AirWardenMap />
+      <BottomNavBar activeTab="live" />
+    </View>
   )
 }
 
@@ -20,8 +20,5 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#0D1117',
-  },
-  content: {
-    flex: 1,
   },
 })

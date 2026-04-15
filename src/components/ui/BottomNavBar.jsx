@@ -3,9 +3,9 @@ import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const NAV_ITEMS = [
-  { key: 'live',      label: 'Live',      icon: 'radio-outline',      iconActive: 'radio' },
+  { key: 'live',      label: 'Live',      icon: 'locate-outline',     iconActive: 'locate' },
   { key: 'history',   label: 'History',   icon: 'time-outline',       iconActive: 'time' },
-  { key: 'dashboard', label: 'Dashboard', icon: 'bar-chart-outline',  iconActive: 'bar-chart' },
+  { key: 'dashboard', label: 'Dashboard', icon: 'reader-outline', iconActive: 'reader' },
 ];
 
 export default function BottomNavBar({ activeTab = 'live' }) {
@@ -16,11 +16,11 @@ export default function BottomNavBar({ activeTab = 'live' }) {
       {NAV_ITEMS.map((item) => {
         const isActive = activeTab === item.key;
         return (
-          <View key={item.key} style={styles.tab}>
+          <View key={item.key} style={[styles.tab, isActive && styles.tabActive]}>
             <Ionicons
               name={isActive ? item.iconActive : item.icon}
               size={22}
-              color={isActive ? '#00B4FF' : '#4A5568'}
+              color={isActive ? '#ffffff' : '#000000'}
             />
             <Text style={[styles.label, isActive && styles.labelActive]}>
               {item.label}
@@ -31,7 +31,7 @@ export default function BottomNavBar({ activeTab = 'live' }) {
 
       <View style={styles.avatarWrapper}>
         <View style={styles.avatar}>
-          <Ionicons name="person" size={18} color="#0D1117" />
+          <Ionicons name="person" size={18} color="#ffffff" />
         </View>
       </View>
     </View>
@@ -42,9 +42,9 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#0D1117',
+    backgroundColor: '#ffffff',
     borderTopWidth: 1,
-    borderTopColor: '#1E2A38',
+    borderTopColor: '#e5e5e5',
     paddingTop: 10,
     paddingHorizontal: 8,
   },
@@ -52,14 +52,20 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     gap: 3,
+    paddingVertical: 6,
+    paddingHorizontal: 8,
+    borderRadius: 8,
+  },
+  tabActive: {
+    backgroundColor: '#000000',
   },
   label: {
     fontSize: 11,
-    color: '#4A5568',
+    color: '#000000',
     fontWeight: '500',
   },
   labelActive: {
-    color: '#00B4FF',
+    color: '#ffffff',
   },
   avatarWrapper: {
     paddingHorizontal: 12,
@@ -69,7 +75,9 @@ const styles = StyleSheet.create({
     width: 34,
     height: 34,
     borderRadius: 17,
-    backgroundColor: '#00B4FF',
+    backgroundColor: '#1B3A8A',
+    borderWidth: 2,
+    borderColor: '#1B3A8A',
     alignItems: 'center',
     justifyContent: 'center',
   },
